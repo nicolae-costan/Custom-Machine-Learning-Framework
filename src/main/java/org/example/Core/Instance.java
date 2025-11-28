@@ -7,7 +7,7 @@ public class Instance<F, L> {
 
     private L output;
 
-    Instance(List<F> input, L output) {
+    public Instance(List<F> input, L output) {
         this.input = input;
         this.output = output;
     }
