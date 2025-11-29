@@ -13,21 +13,26 @@ import java.util.stream.Collectors;
 
 public class DataLoader {
 
-    public static List<Instance<Double, String>> loadCsv(String filePath){
+    public static List<Instance<Double, String>> loadCsv(String filePath) {
         try {
             return Files.lines(Paths.get(filePath))
-                    .map(line->{
+                    .skip(1)
+                    .map(line -> {
                         String[] values = line.split(",");
                         List<Double> features = new ArrayList<>();
-                        for (int i=0;i<values.length-1;i++){
-                            features.add(Double.parseDouble(values[i]));
+                        for (int i =0;i<values.length-1; i++) {
+                            try {
+                                features.add(Double.parseDouble(values[i]));
+                            } catch (NumberFormatException e) {
+                               //ignora text din dataset
+                            }
                         }
 
                         String label = values[values.length-1].trim();
 
-                        return new Instance<>(features,label);
+                        return new Instance<>(features, label);
                     }).collect(Collectors.toList());
-        }catch (IOException e){
+        } catch (IOException e) {
             e.printStackTrace();
             return new ArrayList<>();
         }
@@ -46,7 +51,7 @@ public class DataLoader {
     public static Split splitData(List<Instance<Double, String>> allData, double trainRatio) {
         Collections.shuffle(allData);
         int split = (int) (allData.size()*trainRatio);
-        List<Instance<Double, String>> train = allData.subList(0, split);
+        List<Instance<Double, String>> train =allData.subList(0, split);
         List<Instance<Double, String>> test = allData.subList(split, allData.size());
         return new Split(train,test);
     }

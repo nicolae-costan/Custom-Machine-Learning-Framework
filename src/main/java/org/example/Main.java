@@ -1,0 +1,39 @@
+package org.example;
+
+
+import org.example.Classifiers.KNN;
+import org.example.Core.Instance;
+import org.example.Data.DataLoader;
+import org.example.Evaluation.Accuracy;
+
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+
+        System.out.println("Loading data...");
+
+        List<Instance<Double, String>> allData = DataLoader.loadCsv("Datasets/nasa.csv");
+
+
+        DataLoader.Split split = DataLoader.splitData(allData, 0.7);
+        System.out.println("Training size: " + split.train.size());
+        System.out.println("Testing size: " + split.test.size());
+
+
+        System.out.println("Training KNN...");
+        KNN knn = new KNN(3);
+        knn.train(split.train);
+
+
+        System.out.println("Testing...");
+        List<String> predictions = knn.test(split.test);
+
+
+        Accuracy<Double, String> accuracy = new Accuracy<>();
+        double score = accuracy.evaluate(split.test, predictions);
+
+        System.out.println("-------------------------");
+        System.out.println("Accuracy: " + (score * 100) + "%");
+    }
+}
