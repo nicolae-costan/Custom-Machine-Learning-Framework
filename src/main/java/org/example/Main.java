@@ -1,10 +1,7 @@
 package org.example;
 
 
-import org.example.Classifiers.KNN;
-import org.example.Classifiers.LogisticRegression;
-import org.example.Classifiers.NaiveBayes;
-import org.example.Classifiers.Perceptron;
+import org.example.Classifiers.*;
 import org.example.Core.Instance;
 import org.example.Data.DataLoader;
 import org.example.Evaluation.Accuracy;
@@ -74,20 +71,37 @@ public class Main {
 //        System.out.println("Naive Bayes Accuracy: " + (score * 100) + "%");
 
         //Logistic Regression
-        System.out.println("Training Logistic Regression...");
+//        System.out.println("Training Logistic Regression...");
+//
+//        LogisticRegression logisticRegression = new LogisticRegression(0.1, 1000, "True", "False");
+//        logisticRegression.train(split.train);
+//
+//        System.out.println("Testing...");
+//        List<String> predictions = logisticRegression.test(split.test);
+//
+//
+//        Accuracy<Double, String> accuracy = new Accuracy<>();
+//        double score = accuracy.evaluate(split.test, predictions);
+//
+//        System.out.println("-------------------------");
+//        System.out.println("Logistic Regression Accuracy: " + (score * 100) + "%");
+//
+        //Decision Tree
+        System.out.println("Training Decision Tree...");
 
-        LogisticRegression logisticRegression = new LogisticRegression(0.1, 1000, "True", "False");
-        logisticRegression.train(split.train);
+        DecisionTree decisionTree=new DecisionTree(5);
+        decisionTree.train(split.train);
+
 
         System.out.println("Testing...");
-        List<String> predictions = logisticRegression.test(split.test);
+        List<String> predictions = decisionTree.test(split.test);
 
 
         Accuracy<Double, String> accuracy = new Accuracy<>();
         double score = accuracy.evaluate(split.test, predictions);
 
         System.out.println("-------------------------");
-        System.out.println("Logistic Regression Accuracy: " + (score * 100) + "%");
+        System.out.println("Decision Tree Accuracy: " + (score * 100) + "%");
 
 
 
