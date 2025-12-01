@@ -2,6 +2,7 @@ package org.example;
 
 
 import org.example.Classifiers.KNN;
+import org.example.Classifiers.Perceptron;
 import org.example.Core.Instance;
 import org.example.Data.DataLoader;
 import org.example.Evaluation.Accuracy;
@@ -20,20 +21,40 @@ public class Main {
         System.out.println("Training size: " + split.train.size());
         System.out.println("Testing size: " + split.test.size());
 
+        //KNN
+//        System.out.println("Training KNN...");
+//        KNN knn = new KNN(3);
+//        knn.train(split.train);
+//
+//
+//        System.out.println("Testing...");
+//        List<String> predictions = knn.test(split.test);
+//
+//
+//        Accuracy<Double, String> accuracy = new Accuracy<>();
+//        double score = accuracy.evaluate(split.test, predictions);
+//
+//        System.out.println("-------------------------");
+//        System.out.println("Accuracy: " + (score * 100) + "%");
+//
 
-        System.out.println("Training KNN...");
-        KNN knn = new KNN(3);
-        knn.train(split.train);
+        //Perceptron
+        System.out.println("Training Perceptron...");
+
+        Perceptron perceptron = new Perceptron(0.1, 1000, "True", "False");
+        perceptron.train(split.train);
 
 
         System.out.println("Testing...");
-        List<String> predictions = knn.test(split.test);
+        List<String> predictions = perceptron.test(split.test);
 
 
         Accuracy<Double, String> accuracy = new Accuracy<>();
         double score = accuracy.evaluate(split.test, predictions);
 
         System.out.println("-------------------------");
-        System.out.println("Accuracy: " + (score * 100) + "%");
+        System.out.println("Perceptron Accuracy: " + (score * 100) + "%");
+
+
     }
 }
