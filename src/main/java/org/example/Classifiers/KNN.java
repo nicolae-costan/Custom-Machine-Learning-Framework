@@ -16,9 +16,9 @@ public class KNN implements Model<Double, String>{
     }
 
     @Override
-    public void train(List<Instance<Double, String>> instance) {
+    public void train(List<Instance<Double, String>> instances) {
         this.trainingData.clear();
-        this.trainingData.addAll(instance);
+        this.trainingData.addAll(instances);
     }
 
     @Override

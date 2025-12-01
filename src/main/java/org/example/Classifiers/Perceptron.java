@@ -25,12 +25,12 @@ public class Perceptron implements Model<Double,String> {
 
 
     @Override
-    public void train(List<Instance<Double, String>> instance) {
-        int numFeatures = instance.get(0).getInput().size();
+    public void train(List<Instance<Double, String>> instances) {
+        int numFeatures = instances.get(0).getInput().size();
         this.weights = new double[numFeatures];
 
         for (int e=0; e<epochs; e++) {
-            for(Instance<Double, String>  inst : instance) {
+            for(Instance<Double, String>  inst : instances) {
                 double prediction=predictOne(inst.getInput());
 
                 double actual=inst.getOutput().equals(positiveClass)?1.0:0.0;
@@ -50,9 +50,9 @@ public class Perceptron implements Model<Double,String> {
     }
 
     @Override
-    public List<String> test(List<Instance<Double, String>> instance) {
+    public List<String> test(List<Instance<Double, String>> instances) {
         List<String> predictions = new ArrayList<>();
-        for(Instance<Double, String>  inst : instance) {
+        for(Instance<Double, String>  inst : instances) {
             double resutl=predictOne(inst.getInput());
 
             if(resutl==1.0){

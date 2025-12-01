@@ -2,6 +2,7 @@ package org.example;
 
 
 import org.example.Classifiers.KNN;
+import org.example.Classifiers.LogisticRegression;
 import org.example.Classifiers.NaiveBayes;
 import org.example.Classifiers.Perceptron;
 import org.example.Core.Instance;
@@ -56,20 +57,37 @@ public class Main {
 //        System.out.println("-------------------------");
 //        System.out.println("Perceptron Accuracy: " + (score * 100) + "%");
 
-        System.out.println("Training Naive Bayes...");
+        //Naive Bayes
+//        System.out.println("Training Naive Bayes...");
+//
+//        NaiveBayes  naiveBayes = new NaiveBayes();
+//        naiveBayes.train(split.train);
+//
+//        System.out.println("Testing...");
+//        List<String> predictions = naiveBayes.test(split.test);
+//
+//
+//        Accuracy<Double, String> accuracy = new Accuracy<>();
+//        double score = accuracy.evaluate(split.test, predictions);
+//
+//        System.out.println("-------------------------");
+//        System.out.println("Naive Bayes Accuracy: " + (score * 100) + "%");
 
-        NaiveBayes  naiveBayes = new NaiveBayes();
-        naiveBayes.train(split.train);
+        //Logistic Regression
+        System.out.println("Training Logistic Regression...");
+
+        LogisticRegression logisticRegression = new LogisticRegression(0.1, 1000, "True", "False");
+        logisticRegression.train(split.train);
 
         System.out.println("Testing...");
-        List<String> predictions = naiveBayes.test(split.test);
+        List<String> predictions = logisticRegression.test(split.test);
 
 
         Accuracy<Double, String> accuracy = new Accuracy<>();
         double score = accuracy.evaluate(split.test, predictions);
 
         System.out.println("-------------------------");
-        System.out.println("Naive Bayes Accuracy: " + (score * 100) + "%");
+        System.out.println("Logistic Regression Accuracy: " + (score * 100) + "%");
 
 
 

@@ -18,10 +18,10 @@ public class NaiveBayes implements Model<Double, String> {
    private Map<String, Double> priors = new HashMap<>();
 
     @Override
-    public void train(List<Instance<Double, String>> instance) {
+    public void train(List<Instance<Double, String>> instances) {
         Map <String, List<List<Double>>> separated = new HashMap<>();
 
-        for (Instance<Double,String> inst: instance) {
+        for (Instance<Double,String> inst: instances) {
             String label=inst.getOutput();
             separated.putIfAbsent(label, new ArrayList<>());
             separated.get(label).add(inst.getInput());
@@ -33,7 +33,7 @@ public class NaiveBayes implements Model<Double, String> {
             int count=data.size();
             int numFeatures=data.get(0).size();
 
-            priors.put(label,(double) count/instance.size());
+            priors.put(label,(double) count/ instances.size());
 
             List<Double> classMeans=new ArrayList<>();
             List<Double> classStdevs=new ArrayList<>();
@@ -67,10 +67,10 @@ public class NaiveBayes implements Model<Double, String> {
     }
 
     @Override
-    public List<String> test(List<Instance<Double, String>> instance) {
+    public List<String> test(List<Instance<Double, String>> instances) {
         List<String> predictions = new ArrayList<>();
 
-        for (Instance<Double, String> inst : instance) {
+        for (Instance<Double, String> inst : instances) {
             String bestLabel = null;
             double bestScore = -1.0;
 
