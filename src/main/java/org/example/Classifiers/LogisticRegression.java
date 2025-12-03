@@ -44,8 +44,8 @@ public class LogisticRegression implements Model<Double, String> {
                 this.bias+= error*learningRate;
 
                 for(int i=0;i<numFeatures;i++){
-                    this.weights[i]+=error*learningRate*inst.getInput().get(i)*predictedProb*(1-predictedProb);
-                    //predictedProb * (1 - predictedProb) is the derivative of sigmoid
+                    this.weights[i] += error * learningRate * inst.getInput().get(i);
+
                 }
 
 
