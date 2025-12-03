@@ -4,6 +4,7 @@ import org.example.Core.Instance;
 import org.example.Core.Model;
 
 
+import java.io.Serializable;
 import java.util.*;
 
 public class DecisionTree implements Model<Double, String> {
@@ -151,7 +152,7 @@ public class DecisionTree implements Model<Double, String> {
         return Collections.max(counts.entrySet(), Map.Entry.comparingByValue()).getKey();
     }
 
-    private static class Node{
+    private static class Node implements Serializable {
         boolean isLeaf;
         String label;
         int featuresIndex;

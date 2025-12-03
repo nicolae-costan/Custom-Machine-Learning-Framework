@@ -3,7 +3,9 @@ package org.example;
 
 import org.example.Classifiers.*;
 import org.example.Core.Instance;
+import org.example.Core.Model;
 import org.example.Data.DataLoader;
+import org.example.Data.ModelSerializer;
 import org.example.Evaluation.Accuracy;
 
 import java.util.List;
@@ -102,6 +104,22 @@ public class Main {
 
         System.out.println("-------------------------");
         System.out.println("Decision Tree Accuracy: " + (score * 100) + "%");
+
+
+        //Testing Serializer
+        ModelSerializer.saveModel(decisionTree, "tree.ser");
+        System.out.println("Loading model from file...");
+        Model<Double, String> loadedTree = (Model<Double,String>) ModelSerializer.loadModel("tree.ser");
+
+        if(loadedTree!=null){
+            System.out.println("Testing the loaded model...");
+            List<String> loadedPredictions = loadedTree.test(split.test);
+
+            Accuracy<Double, String> acc = new Accuracy<>();
+            double loadedScore = acc.evaluate(split.test, loadedPredictions);
+
+            System.out.println("Loaded Model Accuracy: " + (loadedScore * 100) + "%");
+        }
 
 
 

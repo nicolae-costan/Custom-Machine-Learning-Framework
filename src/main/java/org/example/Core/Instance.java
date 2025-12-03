@@ -1,8 +1,9 @@
 package org.example.Core;
 
+import java.io.Serializable;
 import java.util.List;
 
-public class Instance<F, L> {
+public class Instance<F, L> implements Serializable {
     private List<F> input;
 
     private L output;
