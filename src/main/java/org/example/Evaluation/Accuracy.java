@@ -4,9 +4,9 @@ import org.example.Evaluation.EvaluationMeasure;
 
 import java.util.List;
 
-public class Accuracy<F, L> implements EvaluationMeasure<L, F> {
+public class Accuracy<L, F> implements EvaluationMeasure<L, F> {
     @Override
-    public double evaluate(List<Instance<F, L>> testData, List<L> predictions) {
+    public double evaluate(List<Instance<L,F>> testData, List<F> predictions) {
         int counter = 0;
 
         for (int i = 0; i < predictions.size(); i++) {

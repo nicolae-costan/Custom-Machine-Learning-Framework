@@ -4,6 +4,6 @@ import java.util.List;
 
 public interface EvaluationMeasure<L,F> {
 
-    double evaluate(List<Instance<F,L>>testData, List<L> predictions);
+    double evaluate(List<Instance<L,F>>testData, List<F> predictions);
 
 }
