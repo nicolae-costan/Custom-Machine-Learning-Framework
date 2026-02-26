@@ -2,7 +2,7 @@
 
 A custom-built Machine Learning framework implemented from scratch in Java, featuring classic classification algorithms, a structured data pipeline, and evaluation metrics — all wrapped with a JavaFX GUI.
 
-## 📋 Table of Contents
+##  Table of Contents
 
 - [Overview](#overview)
 - [Features](#features)
